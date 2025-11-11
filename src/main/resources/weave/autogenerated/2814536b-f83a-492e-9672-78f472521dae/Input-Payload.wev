@@ -1,0 +1,8 @@
+%dw 2.0
+
+type auto_2814536b_f83a_492e_9672_78f472521dae_Input_Payload = {
+  message?: String, 
+  status?: String, 
+  _?: Any
+}
+

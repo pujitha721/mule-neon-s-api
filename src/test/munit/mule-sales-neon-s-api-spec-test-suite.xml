@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mule-sales-neon-s-api-spec-test-suite.xml" />
+	<munit:test name="mule-sales-neon-s-api-spec-test-suite-post:\insert-sales-record:application\json:mule-sales-neon-s-api-configTest" doc:id="74c7bfa8-b890-4fdf-922f-5bf9ff08e6e7" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="2064efcd-f59c-4d7c-9065-da087f55780a" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-impl-sub-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="171ad903-851a-4cc3-a849-b959afd381cc" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post:\insert-sales-record:application\json:mule-sales-neon-s-api-config" doc:id="f1d8067d-89f8-4282-b56c-b69c39cd11cc" name="post:\insert-sales-record:application\json:mule-sales-neon-s-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:BAD_REQUEST" doc:id="07ef0611-a384-4814-b5da-da0efb2a9c6e" description="Test" expectedErrorType="APIKIT:BAD_REQUEST">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="76155579-63ae-4295-8554-35e86ac63c59" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="a97cbf18-fe3d-44bd-b20c-07b0345c69f2" name="mule-sales-neon-s-api-main"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_FOUND" doc:id="6b28c230-713c-4996-a8e2-126145a66096" description="Test" expectedErrorType="APIKIT:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="a8315e0f-1c27-48da-a0f4-814fd0274ab6" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="9d39b589-8636-43d1-b32c-a56a76f483da" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:METHOD_NOT_ALLOWED" doc:id="c2d9c141-50c2-4745-8735-f75834c902ec" description="Test" expectedErrorType="APIKIT:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="2b1ff232-b2af-42f4-bbca-610b14366de2" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="39958b34-1f78-4ce9-8c68-86b8972c64fa" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_ACCEPTABLE" doc:id="4894473a-6219-4ea6-9271-4024dbba6747" description="Test" expectedErrorType="APIKIT:NOT_ACCEPTABLE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="f5337cdb-783d-4382-a5ae-92063d92284e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_ACCEPTABLE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="133827da-15e6-447e-bb09-429013185bb5" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:UNSUPPORTED_MEDIA_TYPE" doc:id="87f408bb-ee46-4588-abfd-0e3fed59be32" description="Test" expectedErrorType="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="1717e509-3d68-4a29-bde7-03ee07a0773c" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:UNSUPPORTED_MEDIA_TYPE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="92992694-4c17-4c69-8c07-0b594aa407d1" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="APIKIT:NOT_IMPLEMENTED" doc:id="c9b5007c-87a2-44b1-a9aa-b43e381d7ce0" description="Test" expectedErrorType="APIKIT:NOT_IMPLEMENTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="b1c8d1cd-620d-4312-9dc6-cd0e77859428" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_IMPLEMENTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="60648cb7-94f8-4127-a1dd-5f8d041d96a6" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:BAD_GATEWAY" doc:id="85edb90e-180f-45ca-9aa1-5ff5c05189c3" description="Test" expectedErrorType="HTTP:BAD_GATEWAY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="47bcaf6d-7fbe-4788-8d30-d061bf7979cd" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_GATEWAY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="3e8bcdde-98e2-4e34-8c41-0cdfa2013759" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:BAD_REQUEST" doc:id="333987c0-5b9b-4f4f-a6c9-777c2f421290" description="Test" expectedErrorType="HTTP:BAD_REQUEST" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="62466a4d-86ee-4a64-bd29-d34e888bee5f" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="20e1229c-eaa4-4d15-8501-5d7e345e2e4a" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:NOT_FOUND" doc:id="e6689edf-9f27-46b0-b5ac-35df7045c14e" description="Test" expectedErrorType="HTTP:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="bad43f1c-7dd4-4fac-9658-ac024f7663ff" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="ea55c5e0-176c-4003-a64a-1d92fc6edb52" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="HTTP:METHOD_NOT_ALLOWED" doc:id="579acd36-2d57-4f31-b9da-526002bbd062" description="Test" expectedErrorType="HTTP:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="d53d575d-1d90-4618-bcc1-f82502613ccc" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="9a40f23d-77a0-4e0d-9a96-49f6aebad436" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:BAD_SQL_SYNTAX" doc:id="9f670171-3203-4add-904a-93e42b24290d" description="Test" expectedErrorType="DB:BAD_SQL_SYNTAX" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="c732bef7-605e-4e2e-9930-4363cc2b9b3a" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:BAD_SQL_SYNTAX" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="bb1a680c-075b-44e4-8851-e87567f9cf82" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:CONNECTIVITY" doc:id="db0aff8d-0cdc-464a-8c9a-54013e2c87ca" description="Test" expectedErrorType="DB:CONNECTIVITY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="6bb10274-4e70-4c0c-9eb5-731513601852" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="69944e8a-987c-4623-8cf5-95d483650d26" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:QUERY_EXECUTION" doc:id="22f99dc1-3122-4706-b1d3-65298d28c0ba" description="Test" expectedErrorType="DB:QUERY_EXECUTION" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="a6938a75-2fa1-4871-a8ca-66bf0fa325b2" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:QUERY_EXECUTION" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="61074d22-7cb1-46d4-bda5-12074d018ce9" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="DB:RETRY_EXHAUSTED" doc:id="2f925063-a76f-4c1a-bcb0-8d13c91ca50c" description="Test" expectedErrorType="DB:RETRY_EXHAUSTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="5faeec2b-90d7-4d73-a5bf-ab1baf5a8fd7" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:RETRY_EXHAUSTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="787f8470-c0e0-48c7-9d1d-00c7569ebe64" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="ANY" doc:id="cea2cdb2-842d-42e2-88ad-ba5d14d514b9" description="Test" expectedErrorType="ANY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="521587ef-0acc-4ff1-a7b4-cef3e57edd9c" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-sales-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="ANY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-api-main" doc:id="b9c36a37-234e-4137-8e5a-dbe253786932" name="mule-sales-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+
+
+</mule>

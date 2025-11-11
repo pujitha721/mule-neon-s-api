@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mule-sales-neon-s-impl-test-suite.xml" />
+	<munit:test name="mule-sales-neon-s-impl-test-suite-mule-sales-neon-s-impl-sub-flowTest" doc:id="8bdfa7fa-bb9a-416d-ad12-5f75cde235be" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="a0f00273-2519-42a9-8c29-1aac5fd45234" processor="db:bulk-insert">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Bulk insert" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="7c6ddec3-b51c-4a4d-8d65-178520a97f12" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to mule-sales-neon-s-impl-sub-flow" doc:id="b6597e23-7935-4512-9473-4ca02483933a" name="mule-sales-neon-s-impl-sub-flow"/>
+		</munit:execution>
+	</munit:test>
+
+
+</mule>

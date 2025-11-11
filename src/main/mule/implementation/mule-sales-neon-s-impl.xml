@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:db="http://www.mulesoft.org/schema/mule/db" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd">
+	<sub-flow name="mule-sales-neon-s-impl-sub-flow" doc:id="2814536b-f83a-492e-9672-78f472521dae" >
+		<logger level="INFO" doc:name="start" doc:id="2ea405e2-f887-4af6-8116-e6d43c3a1353" message='flow "mule-sales-neon-s-impl-sub-flow" started'/>
+		<db:bulk-insert doc:name="Bulk insert" doc:id="7c6ddec3-b51c-4a4d-8d65-178520a97f12" config-ref="Database_Config">
+			<db:bulk-input-parameters ><![CDATA[#[payload[0].records]]]></db:bulk-input-parameters>
+			<db:sql ><![CDATA[#[payload[0].query]]]></db:sql>
+		</db:bulk-insert>
+		<logger level="INFO" doc:name="records insertion" doc:id="54a7d210-b253-4b2d-a50b-c7c1832ee9d9" message="#[vars.fileName] records inserted to database"/>
+		<logger level="INFO" doc:name="end" doc:id="d486686d-2924-4be7-8fbc-f195bb383623" message='flow "mule-sales-neon-s-impl-sub-flow" ended'/>
+	</sub-flow>
+</mule>
